@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0ede8",
+                    "on-background": "#1c1c19",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed": "#0e1f13",
+                    "surface-container-high": "#ebe8e3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#cfcfce",
+                    "inverse-surface": "#31302d",
+                    "surface-bright": "#fcf9f4",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-tint": "#506354",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-error": "#ffffff",
+                    "primary": "#334537",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#404141",
+                    "on-surface-variant": "#434843",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c3c8c1",
+                    "surface": "#fcf9f4",
+                    "secondary": "#4a626d",
+                    "tertiary-container": "#585858",
+                    "primary-container": "#4a5d4e",
+                    "primary-fixed-dim": "#b7ccb9",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-container-low": "#f6f3ee",
+                    "on-secondary-container": "#506873",
+                    "inverse-on-surface": "#f3f0eb",
+                    "on-primary-fixed-variant": "#394b3d",
+                    "background": "#fcf9f4",
+                    "surface-variant": "#e5e2dd",
+                    "on-surface": "#1c1c19",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container-highest": "#e5e2dd",
+                    "outline": "#737872",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c0d5c2",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "primary-fixed": "#d3e8d5",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcdad5",
+                    "inverse-primary": "#b7ccb9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#cde6f4",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f4;
+            background-image: radial-gradient(#1c1c19 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            background-attachment: fixed;
+            opacity: 1;
+        }
+        .paper-grain {
+            position: relative;
+        }
+        .paper-grain::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface overflow-hidden">
+<div class="flex h-screen overflow-hidden">
+<!-- NavigationDrawer Component -->
+<aside class="h-screen w-72 bg-[#F5F2ED] dark:bg-[#151512] flex flex-col py-4 gap-2 border-r-0 z-40 relative">
+<div class="text-2xl font-black text-[#334537] py-8 px-6 font-headline tracking-tighter">
+                管理后台
+            </div>
+<nav class="flex flex-col gap-1 px-4 overflow-y-auto">
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">工作台</span>
+</a>
+<!-- Active Item: 餐次管理 (maps to NavigationDrawer "餐次管理") -->
+<a class="flex items-center gap-4 bg-[#4A5D4E] text-[#FCF9F4] px-6 py-3 rounded-r-full mr-4 shadow-sm active:scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="schedule" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">餐次管理</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">商家管理</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">菜单管理</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">库存管理</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">订单中心</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="error_outline">error_outline</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">退款与异常</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">补贴配置</span>
+</a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 rounded-full" href="#">
+<span class="material-symbols-outlined" data-icon="settings_suggest">settings_suggest</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">系统规则</span>
+</a>
+</nav>
+<div class="mt-auto px-8 py-6 opacity-40">
+<p class="text-xs font-label">v2.4.0 Organic Ecosystem</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 h-screen overflow-y-auto relative paper-grain bg-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 z-50 bg-[#FCF9F4] dark:bg-[#1C1C19] flex justify-between items-center px-12 h-20">
+<div class="flex items-center gap-4">
+<h1 class="text-2xl font-['Plus_Jakarta_Sans'] font-extrabold tracking-tight text-[#334537] dark:text-[#F5F2ED]">餐次管理</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center hover:bg-[#F5F2ED] transition-colors scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined text-[#334537]" data-icon="notifications">notifications</span>
+</button>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-primary">管理员</p>
+<p class="text-[10px] text-on-surface-variant opacity-60">Admin 001</p>
+</div>
+<img alt="Avatar" class="w-10 h-10 rounded-full border-2 border-primary-fixed" data-alt="close up of a professional portrait of a woman with minimalist aesthetic and neutral colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOIr6KAeQrRTUEnnzSX_xbEV181rpwU_Kq2zjBIT8s5AT4cE6dLLIghuDL4feBhOWjRV0zE2EtVaRBodn5NvDWHmcs6GgrgGQgq5hSjV3blhAhfMNXHPfpkZUZbivRX7qumEWDG75QN-m_K2I6yKS8pt3V4QmJL3Y-QERm5BhNgizl39CF1A3UzcB5t6zzml-8bhCwQoXvyYtPMtScuKTImqjKPry5TQmtfGEwU-xFOVY5f6m__nagsuK95Wqswq5EQfd_1KOYlKOE"/>
+</div>
+</div>
+<div class="absolute bottom-0 left-12 right-12 bg-[#F5F2ED] dark:bg-[#2A2A26] h-px opacity-20"></div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="pt-32 pb-24 px-12 max-w-7xl mx-auto">
+<!-- Data Overview (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div class="bg-surface-container-low p-8 rounded-lg relative overflow-hidden group hover:bg-surface-container transition-colors duration-500">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary opacity-5 rounded-full group-hover:scale-150 transition-transform duration-700"></div>
+<p class="text-secondary font-label text-sm mb-2">活跃餐次</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-primary">04</span>
+<span class="text-sm text-on-surface-variant">/ 08 总计</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg relative overflow-hidden group hover:bg-surface-container transition-colors duration-500">
+<p class="text-secondary font-label text-sm mb-2">截止时间 (今日)</p>
+<div class="flex items-center gap-3">
+<span class="text-3xl font-headline font-bold text-primary">10:30</span>
+<span class="px-3 py-1 bg-error-container text-on-error-container rounded-full text-[10px] font-bold">即将截止</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-lg relative overflow-hidden group hover:bg-surface-container transition-colors duration-500">
+<p class="text-secondary font-label text-sm mb-2">总容纳量</p>
+<div class="flex items-baseline gap-2">
+<span class="text-4xl font-headline font-bold text-primary">1,200</span>
+<span class="text-sm text-on-surface-variant">人次 / 日</span>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="flex justify-between items-center mb-8">
+<div class="relative w-72">
+<input class="w-full bg-surface-container-highest border-none rounded-full py-3 px-6 pl-12 text-sm focus:ring-2 focus:ring-primary transition-all placeholder:text-outline" placeholder="搜索餐次..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full flex items-center gap-2 font-bold shadow-lg shadow-primary/10 hover:shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        新增餐次配置
+                    </button>
+</div>
+<!-- Table Card -->
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline">餐次名称</th>
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline">售卖开始</th>
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline">截单时间</th>
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline">取餐窗口</th>
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline">状态</th>
+<th class="px-8 py-5 text-sm font-bold text-secondary font-headline text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="group hover:bg-surface-bright transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-primary-container rounded-full"></div>
+<span class="font-bold text-primary">标准午餐</span>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm">08:00</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm font-medium">10:30</td>
+<td class="px-8 py-6">
+<div class="flex gap-1">
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] rounded-full">A窗口</span>
+<span class="px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] rounded-full">B窗口</span>
+</div>
+</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A5D4E]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4A5D4E]"></span>
+                                        生效中
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container rounded-full text-secondary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-bright transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-primary-fixed-dim rounded-full"></div>
+<span class="font-bold text-primary">加班晚餐</span>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm">14:00</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm font-medium">16:30</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant">C窗口 (仅自取)</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A5D4E]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4A5D4E]"></span>
+                                        生效中
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container rounded-full text-secondary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-bright transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-outline-variant rounded-full"></div>
+<span class="font-bold text-on-surface-variant opacity-60">精致下午茶</span>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm opacity-60">13:30</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm font-medium opacity-60">14:30</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant opacity-60">西点档口</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-outline">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                        已禁用
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container rounded-full text-secondary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="refresh">refresh</span>
+</button>
+<button class="p-2 hover:bg-surface-container rounded-full text-secondary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="group hover:bg-surface-bright transition-colors">
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-8 bg-primary-container rounded-full"></div>
+<span class="font-bold text-primary">商务早点</span>
+</div>
+</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm">06:30</td>
+<td class="px-8 py-6 text-on-surface-variant text-sm font-medium">08:00</td>
+<td class="px-8 py-6 text-sm text-on-surface-variant">A窗口, D窗口</td>
+<td class="px-8 py-6">
+<span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A5D4E]">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4A5D4E]"></span>
+                                        生效中
+                                    </span>
+</td>
+<td class="px-8 py-6 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container rounded-full text-secondary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="edit">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container/20 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-8 py-6 bg-surface-container-low/30 flex justify-between items-center">
+<p class="text-xs text-on-surface-variant">显示 1 到 4，共 8 条配置记录</p>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center border border-outline-variant text-secondary hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center bg-primary text-on-primary text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center border border-outline-variant text-secondary hover:bg-surface-container transition-colors text-xs font-bold">2</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center border border-outline-variant text-secondary hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Visual Decoration -->
+<div class="mt-16 flex items-center gap-8 opacity-10 pointer-events-none">
+<img alt="decoration" class="w-1/2 h-32 object-cover rounded-lg grayscale" data-alt="minimalist overhead shot of a clean wooden dining table with a single ceramic bowl and linen napkin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpkJxIPWVbyqemygz0j3QP0gtGjAl_P-0d1JWxrrKcgzXFilamM4cJvWyAdZ_JulMEFQdyDq2UDdgfEP8RMmv3qTlAAiM3-D6fjSXPV4a__cfVU7t51m8btmLE_ltaZYPe0elpagoJP1v6rgj0m89OgGzHOfa2kByGWeQW-gJqngMWPrIcSBwpNP1c_vxNdds_8T9fcwE0uzHQ4eF8ninOS_MpwC--_eytU6nrQKwj3idCZjE9NK8OmB9jW7Dh2GowrlOF8qIKFtqs"/>
+<div class="flex-1">
+<div class="h-px bg-primary w-full mb-4"></div>
+<div class="h-px bg-primary w-1/2"></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

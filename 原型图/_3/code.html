@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>支付成功 - OrganicCanteen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0ede8",
+                        "on-background": "#1c1c19",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed": "#0e1f13",
+                        "surface-container-high": "#ebe8e3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#cfcfce",
+                        "inverse-surface": "#31302d",
+                        "surface-bright": "#fcf9f4",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "surface-tint": "#506354",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-error": "#ffffff",
+                        "primary": "#334537",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#404141",
+                        "on-surface-variant": "#434843",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c8c1",
+                        "surface": "#fcf9f4",
+                        "secondary": "#4a626d",
+                        "tertiary-container": "#585858",
+                        "primary-container": "#4a5d4e",
+                        "primary-fixed-dim": "#b7ccb9",
+                        "on-secondary-fixed": "#051e28",
+                        "surface-container-low": "#f6f3ee",
+                        "on-secondary-container": "#506873",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-primary-fixed-variant": "#394b3d",
+                        "background": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container-highest": "#e5e2dd",
+                        "outline": "#737872",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c0d5c2",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed": "#d3e8d5",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcdad5",
+                        "inverse-primary": "#b7ccb9",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#cde6f4",
+                        "on-surface": "#1c1c19",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-image: radial-gradient(at 0% 0%, rgba(245, 242, 237, 0.5) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, rgba(51, 69, 55, 0.03) 0px, transparent 50%);
+            min-height: 100vh;
+        }
+        .grain-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.04;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface">
+<div class="fixed inset-0 grain-texture z-0"></div>
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19]">
+<div class="flex items-center gap-3">
+<span class="text-xl font-bold font-headline tracking-tight text-[#334537] dark:text-[#F5F2ED]">OrganicCanteen</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close-up portrait of a smiling professional in a clean modern kitchen environment with soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZWgRs5YkHAsxABDUYYnPSkds70G09Jz3_wnPEp2Gdyeri-JLv2oRndPvmjidRa5gOyqdA4la5nWhq0Z6B8VfE_11IQRlI47HxU9IixkkVT3lDX-0d5XTxU33fNX5_ILt0I6V5RrdbS6v0ZBrbILQjOdJL-3glkWoRCcvVz1_yvpGKewSCA-ko7iCrZt7NUUI5lRYwBnF2vMN8PTeiGPpPkLnr1sFVglT648qpbf42IWLtrdz0AxTnB8vTc_82aug6s7SHQti5a_2N"/>
+</div>
+<span class="material-symbols-outlined text-[#334537] dark:text-[#F5F2ED]">notifications</span>
+</div>
+<div class="absolute bottom-0 left-0 bg-[#F5F2ED] dark:bg-[#2A2A26] h-px w-full opacity-20"></div>
+</header>
+<main class="relative z-10 pt-32 pb-40 px-6 flex flex-col items-center justify-center min-h-screen max-w-lg mx-auto">
+<!-- Success State Illustration / Icon -->
+<div class="relative mb-8">
+<div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center">
+<div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-lg shadow-primary/20 transition-transform hover:scale-95 duration-200 ease-in-out">
+<span class="material-symbols-outlined text-on-primary text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Decorative organic shapes -->
+<div class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-secondary/20 blur-xl"></div>
+<div class="absolute -bottom-4 -left-6 w-12 h-12 rounded-full bg-primary-fixed-dim/30 blur-lg"></div>
+</div>
+<!-- Heading Section -->
+<div class="text-center mb-12">
+<h1 class="font-headline font-bold text-3xl text-primary mb-3 tracking-tight">支付成功</h1>
+<p class="text-secondary font-medium px-8 py-2 bg-secondary-container/30 rounded-full inline-block">等待商家接单</p>
+</div>
+<!-- Bento Style Details Card -->
+<div class="w-full bg-surface-container-low rounded-lg p-8 mb-10 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">receipt_long</span>
+</div>
+<div class="space-y-6 relative z-10">
+<div class="flex justify-between items-center">
+<span class="text-outline font-medium">订单编号</span>
+<span class="text-on-surface font-semibold tracking-wide">OC-882947102</span>
+</div>
+<div class="w-full h-px bg-outline-variant/30"></div>
+<div class="flex justify-between items-center">
+<span class="text-outline font-medium">支付时间</span>
+<span class="text-on-surface font-semibold">2023-11-24 12:45:08</span>
+</div>
+<div class="w-full h-px bg-outline-variant/30"></div>
+<div class="flex justify-between items-center">
+<span class="text-outline font-medium">支付方式</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">account_balance_wallet</span>
+<span class="text-on-surface font-semibold">企业工卡余额</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="w-full flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-bold py-4 rounded-full shadow-lg hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+                查看订单
+                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="w-full bg-surface-container-highest text-primary font-bold py-4 rounded-full hover:bg-surface-variant transition-colors active:scale-[0.98]">
+                返回首页
+            </button>
+</div>
+<!-- Organic Decorative Elements -->
+<div class="mt-16 opacity-40">
+<img alt="Decorative Organic" class="mx-auto grayscale contrast-125" data-alt="minimalist watercolor illustration of green leaves and plant branches with soft organic textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZOGde00vjBGGzVABJrzYT36Hnk3U5e10PLqB0dXKLPxy4lE9q952n15AGV3q8iA5v2oAzjsl0cyg26-Wjst86NcdnAB8_OV2Zs4aLJ1UQ52dlO5gc0sO5xMX-eB8jPE8sZqUpdkeME-vNZJrB9juQTsggR0xGbv8DxddSyzRQhTemk-wJU6-BmmonncyomUnLH-FD62QqvIbjuNJyid-DMRPVCFUWTTq4Ks7Fjci6W8CHlmo0HvgV7DkKotiK2JFC3CsckTlcLU1q"/>
+</div>
+</main>
+<!-- Bottom Navigation Bar - Suppression check: This is a task-focused confirmation page, but per instructions, we map to standard destinations if applicable. Since this is "Payment Result", it sits under "Orders" context but is a transaction flow. Navigation is included to provide way out. -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FCF9F4]/80 dark:bg-[#1C1C19]/80 backdrop-blur-xl rounded-t-[32px] shadow-[0_-8px_32px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">点餐</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">菜单</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#4A5D4E] text-[#FCF9F4] rounded-full px-5 py-1.5 transition-all scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">订单</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">售后</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">管理</span>
+</a>
+</nav>
+</body></html>

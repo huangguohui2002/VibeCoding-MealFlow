@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>我的订单 - OrganicCanteen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0ede8",
+                    "on-background": "#1c1c19",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed": "#0e1f13",
+                    "surface-container-high": "#ebe8e3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#cfcfce",
+                    "inverse-surface": "#31302d",
+                    "surface-bright": "#fcf9f4",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-tint": "#506354",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-error": "#ffffff",
+                    "primary": "#334537",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#404141",
+                    "on-surface-variant": "#434843",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c3c8c1",
+                    "surface": "#fcf9f4",
+                    "secondary": "#4a626d",
+                    "tertiary-container": "#585858",
+                    "primary-container": "#4a5d4e",
+                    "primary-fixed-dim": "#b7ccb9",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-container-low": "#f6f3ee",
+                    "on-secondary-container": "#506873",
+                    "inverse-on-surface": "#f3f0eb",
+                    "on-primary-fixed-variant": "#394b3d",
+                    "background": "#fcf9f4",
+                    "surface-variant": "#e5e2dd",
+                    "on-surface": "#1c1c19",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container-highest": "#e5e2dd",
+                    "outline": "#737872",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c0d5c2",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "primary-fixed": "#d3e8d5",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcdad5",
+                    "inverse-primary": "#b7ccb9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#cde6f4",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-image: radial-gradient(#33453705 1px, transparent 0);
+        background-size: 24px 24px;
+        font-family: 'Manrope', sans-serif;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .custom-scroll-hide::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container/20">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional chef in white uniform with warm friendly lighting in a clean modern kitchen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-BNf3hZc242AZXbKT2vP29EyF1AERutIqrzqW8f6IwkF2qseAVyZyP2BB3MIebqdaazFIKg0s4yJ3Ef8tgqEcB3wfqvOtlqgTwZp94vEe2dsKiqN6WOiKu50GhzMhrXFJ8j2Jc5frSCl0tYVgESOcMjlmpGb80WkMQK3FbXbDKhqqEusIpSnASIh1Ul0Weui78m0tTc-9MHPcMxpissNbkdm40silFEAVF4dopIGroewIJqZ4SQcAm5dDtXw8Z6ShnX3CiVFU-qK0"/>
+</div>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-xl text-[#334537] dark:text-[#F5F2ED]">OrganicCanteen</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F5F2ED] transition-colors">
+<span class="material-symbols-outlined text-[#334537] dark:text-[#F5F2ED]">notifications</span>
+</button>
+<div class="absolute bottom-0 left-0 bg-[#F5F2ED] dark:bg-[#2A2A26] h-px w-full opacity-20"></div>
+</header>
+<main class="pt-20 px-4 md:max-w-3xl md:mx-auto">
+<!-- Page Title & Tabs Section -->
+<section class="mb-8 mt-4">
+<h2 class="text-3xl font-headline font-extrabold text-primary mb-6">我的订单</h2>
+<div class="flex overflow-x-auto gap-3 pb-2 custom-scroll-hide">
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-primary text-on-primary font-medium shadow-sm transition-all scale-95 duration-200 ease-in-out">全部</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-secondary font-medium hover:bg-surface-variant transition-colors">待支付</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-secondary font-medium hover:bg-surface-variant transition-colors">已支付</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-secondary font-medium hover:bg-surface-variant transition-colors">备餐中</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-surface-container-high text-secondary font-medium hover:bg-surface-variant transition-colors">待评价</button>
+</div>
+</section>
+<!-- Orders List (Asymmetric Bento-ish Grid) -->
+<div class="flex flex-col gap-6">
+<!-- Order Card 1: Processing -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.03)] border-b-4 border-primary-fixed-dim/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-xs font-bold rounded-full uppercase tracking-wider">备餐中</span>
+</div>
+<div class="flex gap-4 mb-4">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up of a colorful organic buddha bowl with avocado, quinoa, and fresh greens on a ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfVy0HG0cchFyTfw3ZQDPh55twxLIqe5ogvOkm9wCdDWESMBBAIXIXhddDDmZLoO95MBk4Yyeat0anxQ1Pe2Jn6-Yr-YSb972s1vlBHcgMighsx-VIWBnpo3XLgUCSw9_eTClXg8amqYV0yC-s6twwKEkpTF1Q_ihI7EjFPsZ1WXa9OP6DflHSBBJatDdVL45Bj-OFv1i77QUd9LowSJUhkljKQLUl_8N8I_FPVfPCD6r8lYK5stt2C3oLzYdVfMJZCXIyxlQruRmW"/>
+</div>
+<div>
+<h3 class="text-lg font-bold text-primary font-headline">森林之心有机餐厅</h3>
+<p class="text-sm text-secondary opacity-80 mt-0.5">订单编号: #OC-8829</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm text-secondary">藜麦牛油果沙拉 x1, 有机冷压油柑汁 x1</span>
+<span class="text-on-surface font-semibold">¥89.00</span>
+</div>
+<p class="text-xs text-outline italic">预计 12:30 送达</p>
+</div>
+<div class="flex justify-end gap-3">
+<button class="px-6 py-2 rounded-full text-secondary font-semibold hover:bg-surface-container transition-colors text-sm">查看详情</button>
+<button class="px-8 py-2 rounded-full bg-primary text-on-primary font-bold shadow-md hover:opacity-90 transition-all active:scale-95 text-sm">催单</button>
+</div>
+</div>
+<!-- Order Card 2: Unpaid -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_32px_rgba(0,0,0,0.03)] border-b-4 border-error-container/30">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-xs font-bold rounded-full uppercase tracking-wider">待支付</span>
+</div>
+<div class="flex gap-4 mb-4">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="steaming bowl of artisanal ramen with bamboo shoots and soft-boiled egg in a rustic ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzKO_U-oXyl41QnCPtDwYkgdYsWAE7_OlysQrCoeuiomYUsjQUZonwJCR5uR0nXHsAu1ZIEt0RiFz0WXhkG4C80mvCPyHBxXAJB3qAALsoy1ElbNN0YcEr-GTdNVoeAA4yEXdtpDoH0WCfVFcPEHM7v0Ge_Vazo2QVuXOFIUJZpmuObuMf1eA4YdZzXcrfz4rQrgVQNIKMLkBvVE7NrJ2YQ2NGOMcaCY5XHqf-NrxbpPZjiBsHYYbIaLdxaAREMVH63KWLqmV7_fO5"/>
+</div>
+<div>
+<h3 class="text-lg font-bold text-primary font-headline">禅意素食坊</h3>
+<p class="text-sm text-secondary opacity-80 mt-0.5">订单编号: #OC-7712</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 mb-6">
+<div class="flex justify-between items-center">
+<span class="text-sm text-secondary">黑松露野山菌面 x1</span>
+<span class="text-on-surface font-semibold">¥126.50</span>
+</div>
+</div>
+<div class="flex justify-end gap-3">
+<button class="px-6 py-2 rounded-full text-secondary font-semibold hover:bg-surface-container transition-colors text-sm">取消订单</button>
+<button class="px-8 py-2 rounded-full bg-secondary text-on-secondary font-bold shadow-md hover:opacity-90 transition-all active:scale-95 text-sm">立即支付</button>
+</div>
+</div>
+<!-- Order Card 3: Completed -->
+<div class="bg-surface-container-low/50 p-6 rounded-lg opacity-90 border-b-4 border-surface-variant">
+<div class="flex justify-between items-start mb-4">
+<div class="flex gap-4">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center overflow-hidden grayscale-[0.3]">
+<img class="w-full h-full object-cover" data-alt="a minimalist cup of specialty coffee with latte art on a warm wooden surface with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXv-Jo5r5PZHVlZVza9F2ujySAcLMJOjw52fLk7dLanJicHBnQTgDCZKmUJjOnFxcLZCywIhu20t7dOmbsr5hhuwaBZqIz1Vv24aAceaKbOTQrB497fYMPgdmA9HStPGGEFe_znMkTDILkYTsU62PE7jo5ffWYRBJu_0Rsurq_wmnZ1eZOqvc8rNvq5YvJLFn1QHtuXtE5vyLY1vjff9ejf3JA6Ew52xSMsBfwYO34m-q9s1PnIP8hTna0SBacYa4atlgPskl7VVg4"/>
+</div>
+<div>
+<h3 class="text-lg font-bold text-primary/70 font-headline">晨曦烘焙</h3>
+<p class="text-xs text-secondary/60">2023-11-20 08:45</p>
+</div>
+</div>
+<span class="px-3 py-1 text-outline text-xs font-bold rounded-full border border-outline/20">已完成</span>
+</div>
+<div class="flex justify-between items-center mb-6">
+<span class="text-sm text-secondary/80">手冲埃塞俄比亚 x1, 全麦欧包 x1</span>
+<span class="text-on-surface/70 font-semibold text-sm">¥58.00</span>
+</div>
+<div class="flex justify-end gap-3">
+<button class="px-8 py-2 rounded-full border-2 border-primary-container/20 text-primary font-bold hover:bg-primary-container/10 transition-all active:scale-95 text-sm">去评价</button>
+<button class="px-6 py-2 rounded-full text-secondary/60 font-semibold text-sm">再来一单</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FCF9F4]/80 dark:bg-[#1C1C19]/80 backdrop-blur-xl rounded-t-[32px] shadow-[0_-8px_32px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">点餐</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">菜单</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#4A5D4E] text-[#FCF9F4] rounded-full px-5 py-1.5 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">订单</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">售后</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] dark:text-[#78909C] opacity-70 hover:opacity-100 transition-opacity scale-90 duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Manrope'] text-[11px] font-semibold mt-1">管理</span>
+</a>
+</nav>
+</body></html>

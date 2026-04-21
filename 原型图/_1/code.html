@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0ede8",
+                    "on-background": "#1c1c19",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed": "#0e1f13",
+                    "surface-container-high": "#ebe8e3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#cfcfce",
+                    "inverse-surface": "#31302d",
+                    "surface-bright": "#fcf9f4",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-tint": "#506354",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-error": "#ffffff",
+                    "primary": "#334537",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#404141",
+                    "on-surface-variant": "#434843",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c3c8c1",
+                    "surface": "#fcf9f4",
+                    "secondary": "#4a626d",
+                    "tertiary-container": "#585858",
+                    "primary-container": "#4a5d4e",
+                    "primary-fixed-dim": "#b7ccb9",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-container-low": "#f6f3ee",
+                    "on-secondary-container": "#506873",
+                    "inverse-on-surface": "#f3f0eb",
+                    "on-primary-fixed-variant": "#394b3d",
+                    "background": "#fcf9f4",
+                    "surface-variant": "#e5e2dd",
+                    "on-surface": "#1c1c19",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container-highest": "#e5e2dd",
+                    "outline": "#737872",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c0d5c2",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "primary-fixed": "#d3e8d5",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcdad5",
+                    "inverse-primary": "#b7ccb9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#cde6f4",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .texture-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<div class="texture-overlay fixed inset-0 z-0"></div>
+<!-- Top App Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19]">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-xl font-headline font-bold tracking-tight text-[#334537] dark:text-[#F5F2ED]">订单详情</h1>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">share</span>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="User Profile" data-alt="close-up of a smiling professional chef in a clean white uniform against a soft blurred kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuEi75buQASozmCBhb7YFU2nrf1wKt49kebf2O5Uum6H6DU2wlvVL5llDtMM7aKpLLun1gJqpFN64RI_fIRPbqJYyQQah0bcn0JZ-x7busqSoMaP-aNY5vBGThyMxMZ1_MV9mSVDmAHcgdKBoTxQaN0rbCdHXf5iqSzcVXGF2tr1HoyVRJsmDoUQXmAFi8x5qv84hLrzMZDrDNiDHHYveFxvpQbeCP-7KnJNVkYwDU8WECSQqU3ehQlyThPqobtfWrAvX6Wc1ZGri8"/>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-20 px-4 space-y-6 max-w-2xl mx-auto">
+<!-- Order Progress Status -->
+<section class="bg-surface-container-lowest rounded-lg p-6 shadow-[0_8px_32px_rgba(0,0,0,0.03)] border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-primary-container/10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+</div>
+<div>
+<h2 class="text-xl font-headline font-bold text-primary">正在为您准备午餐</h2>
+<p class="text-sm text-secondary">预计 12:15 送达您的工位</p>
+</div>
+</div>
+<!-- Horizontal Timeline -->
+<div class="relative flex justify-between items-start pt-4">
+<div class="absolute top-7 left-0 w-full h-[2px] bg-surface-variant rounded-full z-0">
+<div class="h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">check</span>
+</div>
+<span class="text-[11px] font-bold text-primary">下单</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">check</span>
+</div>
+<span class="text-[11px] font-bold text-primary">支付</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-white">check</span>
+</div>
+<span class="text-[11px] font-bold text-primary">接单</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="w-6 h-6 rounded-full bg-primary border-2 border-white ring-2 ring-primary-container flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+</div>
+<span class="text-[11px] font-bold text-primary">制作</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+</div>
+<span class="text-[11px] font-medium text-outline">配送</span>
+</div>
+</div>
+</section>
+<!-- Fulfillment Bento Section -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-1 bg-surface-container-low p-5 rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary text-lg">location_on</span>
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">取餐地点</span>
+</div>
+<p class="text-base font-bold text-primary">B2栋 4层</p>
+<p class="text-xs text-secondary mt-1">智能取餐柜 08号</p>
+</div>
+<div class="col-span-1 bg-surface-container-low p-5 rounded-lg border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-secondary text-lg">schedule</span>
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">配送时段</span>
+</div>
+<p class="text-base font-bold text-primary">11:45 - 12:15</p>
+<p class="text-xs text-secondary mt-1">今日午餐配送</p>
+</div>
+</section>
+<!-- Order Items Detail -->
+<section class="bg-surface-container-lowest rounded-lg overflow-hidden border border-outline-variant/5">
+<div class="p-5 flex justify-between items-center border-b border-surface-variant/30">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+                    商品明细
+                </h3>
+<span class="text-xs font-medium text-secondary">订单号：OC20230824-001</span>
+</div>
+<div class="p-5 space-y-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="vibrant organic salad bowl with roasted pumpkin, kale, pomegranate seeds and light lemon dressing on textured beige ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfA5VfZphyyK7XotbKrGknW9NcDNI6ly0tloZhC8y4bynY6o71nwgrA_3DOU5QUJQ8lxkmfsd63xzQyLLabkMCxp19zJDu9RHDaLsrnWD8vYsBXPO4VC8NIphcba2VzUO-ulLMl_w1GpcWXsAf_A7xKEYgG46GzieUGwOlcivYOaRXfh6TzpRqmo0KECgMrTi4Nd-gIHvRt45y7_IS-vCgE_knzYMmlRSE3Co8egDCqFf4Kc-y6nki6KXYOyS9Ndr7OctZErCHjmbY"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between">
+<h4 class="font-bold text-primary">地中海能量暖沙拉</h4>
+<span class="font-bold text-primary">¥48.00</span>
+</div>
+<p class="text-xs text-secondary mt-1">无麸质 · 低脂鸡胸肉 · 特级初榨橄榄油</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs px-2 py-0.5 bg-surface-container-high rounded-full text-secondary">x 1</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-20 h-20 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="frothy green matcha latte in a minimalist stone-colored ceramic mug with soft natural morning light reflecting on the surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr9PlwrDTnScfWXI4OJ7xky2K7JLCPQ_NuexyFwRrZYuEViNXSkjtit7dTM8DzsxKawxi7C-Qz4WjZAB5oyqV9L3JNWvQNp9-qUSWASmQdOlGGcxlEol7C-qrHIJ6t1EelJxcJsvATBcmntxUumpLGOVhDLdqk2UaDlIgaXZTCAZyjNUZl0FKXYw9w3r59BU0KiXhKZm8FmlmN9IJUrK9Vej0yqDHEpNOyeQ1LXWhQR_1niiLFHOgdi5sMoFUsGnNRpbkJNGDVckwZ"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between">
+<h4 class="font-bold text-primary">宇治抹茶燕麦奶</h4>
+<span class="font-bold text-primary">¥22.00</span>
+</div>
+<p class="text-xs text-secondary mt-1">无糖 · 燕麦奶基底</p>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-xs px-2 py-0.5 bg-surface-container-high rounded-full text-secondary">x 1</span>
+</div>
+</div>
+</div>
+<!-- Price Breakdown -->
+<div class="pt-4 border-t border-surface-variant/30 space-y-2">
+<div class="flex justify-between text-sm text-secondary">
+<span>小计</span>
+<span>¥70.00</span>
+</div>
+<div class="flex justify-between text-sm text-secondary">
+<span>配送费</span>
+<span>¥2.00</span>
+</div>
+<div class="flex justify-between text-sm text-secondary">
+<span>员工福利立减</span>
+<span class="text-error">-¥12.00</span>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-bold text-primary">合计支付</span>
+<span class="text-2xl font-headline font-extrabold text-primary">¥60.00</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Notes / Info -->
+<section class="bg-surface-container-low/50 p-5 rounded-lg border border-dashed border-outline-variant/50">
+<h4 class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">备注信息</h4>
+<p class="text-sm text-primary italic">“请不要加洋葱，谢谢。麻烦尽量在12点前送到。”</p>
+</section>
+</main>
+<!-- Bottom Navigation / Action Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50 px-4 pb-8 pt-4 bg-surface/80 backdrop-blur-xl">
+<div class="max-w-2xl mx-auto flex gap-3">
+<button class="flex-1 h-14 rounded-full border-2 border-primary text-primary font-bold hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">cancel</span>
+                取消订单
+            </button>
+<button class="flex-1 h-14 rounded-full bg-primary text-white font-bold shadow-lg shadow-primary/20 hover:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">assignment_return</span>
+                申请退款
+            </button>
+</div>
+</div>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 -z-10 opacity-20 pointer-events-none">
+<svg fill="none" height="400" viewbox="0 0 400 400" width="400" xmlns="http://www.w3.org/2000/svg">
+<circle cx="350" cy="50" fill="url(#paint0_radial_organic)" r="150"></circle>
+<defs>
+<radialgradient cx="0" cy="0" gradienttransform="translate(350 50) rotate(90) scale(150)" gradientunits="userSpaceOnUse" id="paint0_radial_organic" r="1">
+<stop stop-color="#334537"></stop>
+<stop offset="1" stop-color="#334537" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+</svg>
+</div>
+</body></html>

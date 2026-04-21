@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0ede8",
+                        "on-background": "#1c1c19",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed": "#0e1f13",
+                        "surface-container-high": "#ebe8e3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#cfcfce",
+                        "inverse-surface": "#31302d",
+                        "surface-bright": "#fcf9f4",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "surface-tint": "#506354",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-error": "#ffffff",
+                        "primary": "#334537",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#404141",
+                        "on-surface-variant": "#434843",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c8c1",
+                        "surface": "#fcf9f4",
+                        "secondary": "#4a626d",
+                        "tertiary-container": "#585858",
+                        "primary-container": "#4a5d4e",
+                        "primary-fixed-dim": "#b7ccb9",
+                        "on-secondary-fixed": "#051e28",
+                        "surface-container-low": "#f6f3ee",
+                        "on-secondary-container": "#506873",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-primary-fixed-variant": "#394b3d",
+                        "background": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container-highest": "#e5e2dd",
+                        "outline": "#737872",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c0d5c2",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed": "#d3e8d5",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcdad5",
+                        "inverse-primary": "#b7ccb9",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#cde6f4",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #fcf9f4;
+            background-image: radial-gradient(#33453705 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        .editorial-shadow {
+            box-shadow: 0 8px 32px rgba(51, 69, 55, 0.04);
+        }
+        .glass-panel {
+            background: rgba(252, 249, 244, 0.8);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-surface antialiased pb-32">
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">arrow_back_ios</span>
+<h1 class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-[#334537] dark:text-[#F5F2ED] text-lg">确认订单</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a smiling employee in a clean modern workspace with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2MYgV070SxZfgaidLmY2sjPwTICpjpXELVZK5RrIRRsDKsrbGSLozgwlBFSEZ67dolbYd5mGV4lCDlabFT3Mo9NdS7dPUzTIWBQi7Qj2aOU-ikWIzjXJcMvnoNqgPiwrr7Z2XRwWsrD36_J7pF9g2xVIgN5DflSwQZrHHs3uAqX0NAKrzEoSVUZ6exS8VKeZ8hr1SGbplg3_JaIbejsRVj1fd6dkFVwvMGanxxWkiathviMBCwH2SIYxZm1HicV1OCs_1LY3NGD5n"/>
+</div>
+</header>
+<main class="pt-20 px-4 space-y-6 max-w-2xl mx-auto">
+<!-- Timer Alert -->
+<div class="bg-secondary-container/40 rounded-xl p-4 flex items-center gap-3 border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<p class="text-sm font-medium text-on-secondary-container">请在 <span class="font-bold">14:59</span> 内完成支付，逾期将自动取消</p>
+</div>
+<!-- Fulfillment Toggle -->
+<section class="bg-surface-container-low rounded-xl p-1.5 flex gap-1">
+<button class="flex-1 py-3 px-4 rounded-lg bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-base">delivery_dining</span>
+                配送到点
+            </button>
+<button class="flex-1 py-3 px-4 rounded-lg text-secondary font-medium text-sm flex items-center justify-center gap-2 transition-all hover:bg-surface-container">
+<span class="material-symbols-outlined text-base">storefront</span>
+                到店自取
+            </button>
+</section>
+<!-- Location & Contact -->
+<section class="space-y-4">
+<div class="bg-surface-container-lowest rounded-lg p-6 editorial-shadow relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl">location_on</span>
+</div>
+<div class="space-y-1 relative z-10">
+<p class="text-xs font-bold uppercase tracking-widest text-outline">取餐点</p>
+<h2 class="text-xl font-headline font-extrabold text-primary">科技园北门 B 点</h2>
+<p class="text-sm text-secondary">预计送达时间：今日 12:15 - 12:45</p>
+</div>
+<div class="mt-6 pt-6 border-t border-surface-variant flex justify-between items-center">
+<div class="space-y-1">
+<p class="text-xs font-bold uppercase tracking-widest text-outline">联系人</p>
+<p class="text-base font-semibold text-on-surface">张大卫 (138 **** 8888)</p>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl">edit_note</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Order Summary -->
+<section class="bg-surface-container-lowest rounded-lg overflow-hidden editorial-shadow">
+<div class="px-6 py-4 bg-surface-container-low border-b border-surface-variant/30 flex justify-between items-center">
+<h3 class="font-headline font-bold text-primary">商品明细</h3>
+<span class="text-xs font-bold text-secondary bg-secondary-container/50 px-2 py-1 rounded-full">共 3 件</span>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Organic Salad" class="w-full h-full object-cover" data-alt="vibrant organic garden salad with fresh arugula, cherry tomatoes, and seeds in a minimalist ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGojVTbRW0rYzZtcRtI5hW7m1ODXlMUcPaia-hCpbBNRINPA4BnWwID2Pcx-7kxDn4EUcBhS_JZWP5OJJReuA3oGMxrorUDg86tUtOTPJmF80dkY-_hvWZDKqIzg3miN0NXNjgn66jZWHM-01-zGX52EsKwXEX-PfQ5u-sVsz0bqzY1nSj3cHtLaydfNZKIyvrhq5JN5ZqzqjNGH9bRq4kBsNnodVGLoUCrb6O7L0b_G2TvBmUO-IitKhDaa7DU7UwrtBjOhfEOLDD"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface">有机羽衣甘蓝能量碗</h4>
+<p class="text-xs text-outline">默认 / 中份</p>
+</div>
+<p class="font-headline font-bold text-primary">¥38.0</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Matcha" class="w-full h-full object-cover" data-alt="frothy ceremonial grade matcha tea in a rustic hand-crafted clay cup on a wooden tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKZnMktpyVLKG9F4RJkYUwPeD5o1_mpN7oagLI3oEmbzgO4UtWysNbuf-vO79WgkPcPVT2VwCXvhy-vdr72wzA9cJ7EIA2W8Vn-due6UzL2G3k0tJLCNlN5VWeEsVgm6mp21Fs6EocL_QS2YT_Lk5fB2piz458EZ_QUaTcGzh0J56YsK24OKxtE0Aq8MInR-k5b1Z00fvDWkfM1wddMOdWxm5fVMhbyUlY0MXpftf9GyRNE_uTJAqYRvE6H_PUoUB1BrSczz1biYRL"/>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-on-surface">无糖手冲静冈抹茶</h4>
+<p class="text-xs text-outline">冷饮 / 标准</p>
+</div>
+<p class="font-headline font-bold text-primary">¥22.0</p>
+</div>
+</div>
+<!-- Fee Detail -->
+<div class="px-6 pb-6 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-secondary">商品总计</span>
+<span class="font-medium">¥60.0</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-secondary">包装及配送费</span>
+<span class="font-medium">¥5.0</span>
+</div>
+<div class="flex justify-between text-sm items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-lg" style="font-variation-settings: 'FILL' 1;">redeem</span>
+<span class="text-error font-bold">员工餐补抵扣</span>
+</div>
+<span class="text-error font-bold">-¥20.0</span>
+</div>
+<div class="pt-4 border-t border-surface-variant/30 flex justify-between items-end">
+<span class="text-on-surface font-bold">合计支付</span>
+<div class="text-right">
+<p class="text-2xl font-headline font-black text-primary">¥45.0</p>
+<p class="text-[10px] text-outline uppercase tracking-tighter">已节省 ¥20.0</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Remarks -->
+<section class="bg-surface-container-lowest rounded-lg p-5 editorial-shadow flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">sticky_note_2</span>
+<span class="font-medium text-sm text-secondary">备注说明</span>
+</div>
+<div class="flex items-center gap-1 text-outline">
+<span class="text-xs">无特殊要求</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 glass-panel border-t border-surface-variant/20 px-6 pt-4 pb-8 flex items-center justify-between shadow-[0_-12px_40px_rgba(0,0,0,0.03)]">
+<div class="flex flex-col">
+<span class="text-[10px] text-outline uppercase font-bold tracking-widest">待支付金额</span>
+<div class="flex items-baseline gap-1">
+<span class="text-sm font-bold text-primary">¥</span>
+<span class="text-3xl font-headline font-black text-primary">45.0</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-headline font-extrabold text-base flex items-center gap-2 hover:scale-95 transition-all duration-200 shadow-xl shadow-primary/20">
+            提交订单
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+</button>
+</footer>
+<!-- Bottom Navigation Bar (Hidden on Focus View as per UX Goal) -->
+<nav class="hidden md:flex fixed left-1/2 -translate-x-1/2 bottom-8 z-50 bg-[#FCF9F4]/80 backdrop-blur-xl border border-white/20 rounded-full px-6 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.05)] items-center gap-8">
+<div class="flex flex-col items-center justify-center text-[#4A626D] opacity-70">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">点餐</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#4A626D] opacity-70">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">菜单</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-[#4A5D4E] text-[#FCF9F4] rounded-full px-5 py-1.5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">订单</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#4A626D] opacity-70">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">售后</span>
+</div>
+<div class="flex flex-col items-center justify-center text-[#4A626D] opacity-70">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">管理</span>
+</div>
+</nav>
+</body></html>

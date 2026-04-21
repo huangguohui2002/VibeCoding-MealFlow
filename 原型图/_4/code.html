@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0ede8",
+                        "on-background": "#1c1c19",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed": "#0e1f13",
+                        "surface-container-high": "#ebe8e3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#cfcfce",
+                        "inverse-surface": "#31302d",
+                        "surface-bright": "#fcf9f4",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "surface-tint": "#506354",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-error": "#ffffff",
+                        "primary": "#334537",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#404141",
+                        "on-surface-variant": "#434843",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c8c1",
+                        "surface": "#fcf9f4",
+                        "secondary": "#4a626d",
+                        "tertiary-container": "#585858",
+                        "primary-container": "#4a5d4e",
+                        "primary-fixed-dim": "#b7ccb9",
+                        "on-secondary-fixed": "#051e28",
+                        "surface-container-low": "#f6f3ee",
+                        "on-secondary-container": "#506873",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-primary-fixed-variant": "#394b3d",
+                        "background": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container-highest": "#e5e2dd",
+                        "outline": "#737872",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c0d5c2",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed": "#d3e8d5",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcdad5",
+                        "inverse-primary": "#b7ccb9",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#cde6f4",
+                        "on-surface": "#1c1c19",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .organic-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<div class="fixed inset-0 organic-grain pointer-events-none z-50"></div>
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4]/80 backdrop-blur-xl">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-primary group-active:scale-90 transition-transform">arrow_back</span>
+</button>
+<div class="font-headline font-bold tracking-tight text-primary text-lg">OrganicCanteen</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</header>
+<main class="pb-32">
+<section class="relative w-full aspect-[4/5] md:aspect-video overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up of a vibrant salmon bowl with fresh greens, miso glaze, and colorful pickles on a textured ceramic plate with soft natural morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7m_5Hv-A43kClx4MKhjW683ceFd20-XD48Mt0AlvChTbcErKp_HUkh13rOOgn2Zq9U59ke5B3lE32cQuGXuEs1UE_-MRG_48mJ9NpfyQg6L50YsBmZFnTrS3WIqHTEifi8o6MH7cLdJeVlWtrQoWe6aaxsVJkolzMvH04jlLgX1QPoTukrIyNuQ43SODYzYXJdafKnr6nW34WU5E_gtqmaANqm_88U4Ap29v_w9UoRDzfBlVLXUgwpmkK6dVH4-8oD16tegq4xrsr"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-40"></div>
+</section>
+<section class="relative -mt-12 px-6 pt-10 pb-6 bg-surface rounded-t-xl z-10">
+<div class="flex justify-between items-start mb-6">
+<div class="space-y-1">
+<span class="inline-block px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold tracking-wide">员工特供</span>
+<h1 class="text-3xl font-headline font-extrabold text-primary leading-tight">大西洋味增三文鱼碗</h1>
+<p class="text-on-surface-variant text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">energy_savings_leaf</span>
+                        新鲜三文鱼、味增汁、羽衣甘蓝、糙米
+                    </p>
+</div>
+<div class="text-right">
+<span class="text-sm text-on-surface-variant block mb-1">价格</span>
+<div class="text-2xl font-headline font-black text-primary">￥16.50</div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/20 mb-8"></div>
+<div class="space-y-8">
+<div>
+<h3 class="font-headline font-bold text-primary mb-4 flex items-center justify-between">
+                        选择规格
+                        <span class="text-xs font-normal text-on-surface-variant opacity-60">必选</span>
+</h3>
+<div class="flex gap-3">
+<label class="flex-1 relative cursor-pointer group">
+<input checked="" class="peer sr-only" name="size" type="radio" value="standard"/>
+<div class="h-14 flex items-center justify-center rounded-full bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed transition-all group-hover:bg-surface-container-high">
+<span class="font-bold text-primary">标准份</span>
+</div>
+</label>
+<label class="flex-1 relative cursor-pointer group">
+<input class="peer sr-only" name="size" type="radio" value="large"/>
+<div class="h-14 flex items-center justify-center rounded-full bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed transition-all group-hover:bg-surface-container-high">
+<span class="font-bold text-primary">大份</span>
+</div>
+</label>
+</div>
+</div>
+<div>
+<h3 class="font-headline font-bold text-primary mb-4 flex items-center justify-between">
+                        加料选项
+                        <span class="text-xs font-normal text-on-surface-variant opacity-60">可选</span>
+</h3>
+<div class="flex flex-wrap gap-2">
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-5 py-3 rounded-full bg-surface-container-low border border-outline-variant/30 peer-checked:bg-secondary-container peer-checked:border-secondary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg opacity-0 peer-checked:opacity-100 transition-opacity">add_circle</span>
+<span class="font-medium text-sm">额外味增酱</span>
+<span class="text-xs text-on-surface-variant">+￥1.00</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-5 py-3 rounded-full bg-surface-container-low border border-outline-variant/30 peer-checked:bg-secondary-container peer-checked:border-secondary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg opacity-0 peer-checked:opacity-100 transition-opacity">add_circle</span>
+<span class="font-medium text-sm">加糙米</span>
+<span class="text-xs text-on-surface-variant">+￥2.00</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" type="checkbox"/>
+<div class="px-5 py-3 rounded-full bg-surface-container-low border border-outline-variant/30 peer-checked:bg-secondary-container peer-checked:border-secondary transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg opacity-0 peer-checked:opacity-100 transition-opacity">add_circle</span>
+<span class="font-medium text-sm">腌制辣椒</span>
+<span class="text-xs text-on-surface-variant">+￥0.50</span>
+</div>
+</label>
+</div>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low p-4 rounded-xl border border-outline-variant/10">
+<div class="space-y-1">
+<h3 class="font-headline font-bold text-primary">点餐数量</h3>
+<p class="text-xs text-on-surface-variant">每人限购 3 份</p>
+</div>
+<div class="flex items-center gap-6 bg-surface-container-highest px-4 py-2 rounded-full">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-90 transition-all">
+<span class="material-symbols-outlined text-primary">remove</span>
+</button>
+<span class="font-headline font-bold text-lg w-4 text-center">1</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-variant active:scale-90 transition-all">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="fixed bottom-0 left-0 w-full z-50 px-6 pb-8 pt-4 bg-surface/80 backdrop-blur-2xl">
+<div class="flex gap-4 items-center max-w-lg mx-auto">
+<button class="w-16 h-16 flex items-center justify-center rounded-full bg-surface-container-highest text-primary border border-outline-variant/20 relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 w-6 h-6 bg-error text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+</button>
+<button class="flex-1 h-16 bg-primary text-on-primary rounded-full font-headline font-bold text-lg flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-[0.98] transition-all">
+<span>加入购物车</span>
+<span class="text-sm font-normal opacity-70">￥16.50</span>
+</button>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0ede8",
+                    "on-background": "#1c1c19",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed": "#0e1f13",
+                    "surface-container-high": "#ebe8e3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#cfcfce",
+                    "inverse-surface": "#31302d",
+                    "surface-bright": "#fcf9f4",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-tint": "#506354",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-error": "#ffffff",
+                    "primary": "#334537",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#404141",
+                    "on-surface-variant": "#434843",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c3c8c1",
+                    "surface": "#fcf9f4",
+                    "secondary": "#4a626d",
+                    "tertiary-container": "#585858",
+                    "primary-container": "#4a5d4e",
+                    "primary-fixed-dim": "#b7ccb9",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-container-low": "#f6f3ee",
+                    "on-secondary-container": "#506873",
+                    "inverse-on-surface": "#f3f0eb",
+                    "on-primary-fixed-variant": "#394b3d",
+                    "background": "#fcf9f4",
+                    "surface-variant": "#e5e2dd",
+                    "on-surface": "#1c1c19",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container-highest": "#e5e2dd",
+                    "outline": "#737872",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c0d5c2",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "primary-fixed": "#d3e8d5",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcdad5",
+                    "inverse-primary": "#b7ccb9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#cde6f4",
+                    "on-error": "#ffffff",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        font-family: 'Manrope', sans-serif;
+        background-color: #fcf9f4;
+        background-image: radial-gradient(#33453705 1px, transparent 0);
+        background-size: 24px 24px;
+      }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(252, 249, 244, 0.8);
+        backdrop-filter: blur(24px);
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e2dd; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-hidden">
+<div class="flex h-screen overflow-hidden">
+<!-- NavigationDrawer -->
+<aside class="h-screen w-72 border-r-0 bg-[#F5F2ED] dark:bg-[#151512] flex flex-col py-4 gap-2 shrink-0">
+<div class="text-2xl font-black text-[#334537] py-8 px-6 font-headline tracking-tighter">
+                管理后台
+            </div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>工作台</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">schedule</span>
+<span>餐次管理</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>商家管理</span>
+</a>
+<a class="bg-[#4A5D4E] text-[#FCF9F4] rounded-r-full mr-4 shadow-sm px-6 py-3 flex items-center gap-3 font-headline text-sm font-medium scale-98 transition-all" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span>菜品管理</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>库存管理</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span>订单中心</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">error_outline</span>
+<span>退款与异常</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>补贴配置</span>
+</a>
+<a class="text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 flex items-center gap-3 transition-transform duration-200 hover:translate-x-1 font-headline text-sm font-medium" href="#">
+<span class="material-symbols-outlined">settings_suggest</span>
+<span>系统规则</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg">
+<img alt="Admin" class="w-8 h-8 rounded-full bg-primary-fixed text-primary flex items-center justify-center text-xs" data-alt="close-up portrait of a professional female administrator with soft natural lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgxl4jlZ5QZBakw9ngW1WTXJe8KKLbgCKKo_am2IrA6kWfiRlvwY_vr456M-OgAaC4FAVtUl2lhzy0SSvNiEn6Gw3lDSmTc0CjeumYk_3v01b73ix3UhNJbJoGmQr--WMmlshNnyQPite_0TFNE3jnCpRsLX7PsfmQa7OTxEdaxLlFh4yq_GSY8AfJrqkphmVuQI_c2u7ORLsDQSgePrxUc0XQzQJAHUG0diKepXzrhsgUrO1prNouVR1vtidGgvP02m-3n-jWD81N"/>
+<div class="flex-1">
+<p class="text-xs font-bold text-primary">管理员</p>
+<p class="text-[10px] text-secondary">超级权限</p>
+</div>
+<span class="material-symbols-outlined text-sm text-secondary">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto bg-surface custom-scrollbar relative">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 z-50 flex justify-between items-center px-8 h-20 bg-surface/80 backdrop-blur-md">
+<h1 class="text-2xl font-bold text-[#334537] font-headline tracking-tight">菜品管理</h1>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-primary">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-primary relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-outline-variant/30 mx-2"></div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 hover:opacity-90 transition-all shadow-sm active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>新增菜品</span>
+</button>
+</div>
+</header>
+<div class="pt-24 px-8 pb-32">
+<!-- Filter Section -->
+<div class="mb-10">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 p-1 bg-surface-container-low rounded-[2rem]">
+<div class="bg-surface-container-lowest p-6 rounded-[1.8rem] space-y-3">
+<label class="block text-xs font-bold text-secondary uppercase tracking-widest px-2">商家</label>
+<div class="relative">
+<select class="w-full bg-transparent border-0 focus:ring-0 text-on-surface font-semibold py-1 px-2 appearance-none">
+<option>全部商家</option>
+<option>有机健康餐厅</option>
+<option>绿色厨房</option>
+<option>素食天地</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-sm">expand_more</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.8rem] space-y-3">
+<label class="block text-xs font-bold text-secondary uppercase tracking-widest px-2">餐次</label>
+<div class="relative">
+<select class="w-full bg-transparent border-0 focus:ring-0 text-on-surface font-semibold py-1 px-2 appearance-none">
+<option>全部餐次</option>
+<option>早餐</option>
+<option>午餐</option>
+<option>下午茶</option>
+<option>晚餐</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-sm">expand_more</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-[1.8rem] space-y-3">
+<label class="block text-xs font-bold text-secondary uppercase tracking-widest px-2">分类</label>
+<div class="relative">
+<select class="w-full bg-transparent border-0 focus:ring-0 text-on-surface font-semibold py-1 px-2 appearance-none">
+<option>全部分类</option>
+<option>热主食</option>
+<option>凉拌菜</option>
+<option>营养汤品</option>
+<option>精品甜点</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-sm">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-center">
+<button class="bg-secondary-container text-on-secondary-container w-16 h-16 rounded-full flex items-center justify-center hover:bg-secondary-container/80 transition-all active:scale-90">
+<span class="material-symbols-outlined text-2xl">filter_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Stats Cards (Bento Style) -->
+<div class="grid grid-cols-4 gap-6 mb-10">
+<div class="col-span-1 bg-[#E8EDEA] p-8 rounded-lg flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary text-3xl">restaurant</span>
+<div>
+<p class="text-4xl font-bold text-primary mb-1">128</p>
+<p class="text-xs font-bold text-primary/60 uppercase tracking-wider">在售菜品</p>
+</div>
+</div>
+<div class="col-span-1 bg-[#EEF2F4] p-8 rounded-lg flex flex-col justify-between">
+<span class="material-symbols-outlined text-secondary text-3xl">inventory_2</span>
+<div>
+<p class="text-4xl font-bold text-secondary mb-1">14</p>
+<p class="text-xs font-bold text-secondary/60 uppercase tracking-wider">库存预警</p>
+</div>
+</div>
+<div class="col-span-2 bg-surface-container-high p-8 rounded-lg flex items-center gap-8 overflow-hidden relative">
+<div class="relative z-10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">新品速递</p>
+<h3 class="text-xl font-bold text-primary mb-4">牛油果藜麦沙拉</h3>
+<button class="text-xs font-bold text-primary flex items-center gap-1 group">
+                                查看详情 <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-20 transform -rotate-12">
+<span class="material-symbols-outlined text-[160px] text-primary">eco</span>
+</div>
+</div>
+</div>
+<!-- Table Content -->
+<div class="bg-surface-container-lowest rounded-[2.5rem] overflow-hidden">
+<table class="w-full text-left border-separate border-spacing-0">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="py-6 px-8 text-xs font-bold text-secondary uppercase tracking-widest border-b border-surface-variant/30">菜品详情</th>
+<th class="py-6 px-8 text-xs font-bold text-secondary uppercase tracking-widest border-b border-surface-variant/30">分类</th>
+<th class="py-6 px-8 text-xs font-bold text-secondary uppercase tracking-widest border-b border-surface-variant/30">价格</th>
+<th class="py-6 px-8 text-xs font-bold text-secondary uppercase tracking-widest border-b border-surface-variant/30">库存状态</th>
+<th class="py-6 px-8 text-xs font-bold text-secondary uppercase tracking-widest border-b border-surface-variant/30 text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/30">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-6 px-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-surface-variant shrink-0">
+<img alt="Dish" class="w-full h-full object-cover" data-alt="close-up of a fresh avocado quinoa salad with cherry tomatoes and microgreens, vibrant colors, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCthSE0NqWt_Fzxl1eiqc2xyQR_qtfcDdwGWZAMyUcBtFHnjo6ao8r_sK-vFlzGL5GXmt9HJXo-uLVQ57s4mDVsMD7z2s6V-6QLyFM8K-5f-OG4sb35DW__s-jvix1TMobOxs0ruic7Xz4SZnY5G7D46m6Ff3zPhnPlrXlDuErdVPgU-suImXigkAO0tDLXP-T6I3DXCqM09xgoNDRVemkzJWCmm9_C1DbmG1CjsIDPHGkIPlAwF8iowGFbZ4yz7-MnKiQyuZ-ou2ih"/>
+</div>
+<div>
+<p class="font-bold text-primary">牛油果藜麦沙拉</p>
+<p class="text-xs text-secondary">低脂健康 · 推荐</p>
+</div>
+</div>
+</td>
+<td class="py-6 px-8">
+<span class="px-4 py-1.5 bg-surface-container text-secondary text-xs font-bold rounded-full">凉拌菜</span>
+</td>
+<td class="py-6 px-8 font-headline font-bold text-primary">¥48.00</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">充足 (99+)</span>
+</div>
+</td>
+<td class="py-6 px-8">
+<div class="flex items-center justify-end gap-3">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-error transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-6 px-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-surface-variant shrink-0">
+<img alt="Dish" class="w-full h-full object-cover" data-alt="succulent slow-cooked beef brisket on a bed of roasted root vegetables, rich brown sauce, atmospheric restaurant lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuJfad2j8zO-J-vPY2OIGXYnAluRvt9_B_FRzXhLBgujHqC0UtF4IFWR6smKVAmYBRwgqf7FZ_sYboq_sBNxRjhsGYsb3z66cTH0lhQtbBlbpO5LiJbdiSvZdGP5NWobuawFiiX4J36uerYzTQO5ok24A2EMo5WFTwN6W0H-uIwUghBWJxU6gTJ9EZWygjGUCibriJaz0Ohdyp365ZVSPTlC_wdmePvx-6bsgmVCEqFbBgrRGuGTui-DgPFwyJJ5lzl7wytD6622wL"/>
+</div>
+<div>
+<p class="font-bold text-primary">慢火炖牛腩</p>
+<p class="text-xs text-secondary">热销 · 浓郁</p>
+</div>
+</div>
+</td>
+<td class="py-6 px-8">
+<span class="px-4 py-1.5 bg-surface-container text-secondary text-xs font-bold rounded-full">热主食</span>
+</td>
+<td class="py-6 px-8 font-headline font-bold text-primary">¥68.00</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-500"></div>
+<span class="text-sm font-medium">低库存 (5)</span>
+</div>
+</td>
+<td class="py-6 px-8">
+<div class="flex items-center justify-end gap-3">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-error transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/30 transition-colors">
+<td class="py-6 px-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-surface-variant shrink-0">
+<img alt="Dish" class="w-full h-full object-cover" data-alt="bowl of creamy pumpkin soup garnished with roasted seeds and a swirl of cream, minimalist styling, warm earth tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoKrQSjEfZaSH905eRCdI5VvNjOvObMpJ912DcLAy_iwc5iYxP38_2lA_siVkAM4HwCKdCpXgbWaIzGqFf6bmRZKhbW1_a9tqSDDAaMjJGf9gbLNgvk2WWc1Lyf0v888QFWCaDZha23VGPUa9Wb17t4_my6wYzKEpeHSdEvSHalSkt-XsP_Ta_kGOE44duRkLyEqclCYdE_YiSpATJP68VED86LANWsNXXrJCP81Xg9gXkXAVxOsNA7YM04AKHL7XlLpxYKVz7FHo4"/>
+</div>
+<div>
+<p class="font-bold text-primary">有机南瓜浓汤</p>
+<p class="text-xs text-secondary">时令 · 温补</p>
+</div>
+</div>
+</td>
+<td class="py-6 px-8">
+<span class="px-4 py-1.5 bg-surface-container text-secondary text-xs font-bold rounded-full">营养汤品</span>
+</td>
+<td class="py-6 px-8 font-headline font-bold text-primary">¥22.00</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium">充足 (42)</span>
+</div>
+</td>
+<td class="py-6 px-8">
+<div class="flex items-center justify-end gap-3">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-error transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_downward</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 (Off-shelf example) -->
+<tr class="hover:bg-surface-container/30 transition-colors opacity-50">
+<td class="py-6 px-8">
+<div class="flex items-center gap-4">
+<div class="w-16 h-16 rounded-2xl overflow-hidden bg-surface-variant shrink-0 grayscale">
+<img alt="Dish" class="w-full h-full object-cover" data-alt="artisanal matcha ice cream in a ceramic bowl with bamboo whisk background, muted greens and grays, soft focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfnE_z-jh7QzEFAuqb09hq97fB2zAFL0-0dJ-kCy4TGdmjJ6A0QfCXHB-Son3WQvrYpoSvkwjdMZKxYXBzUU3D0hfc4jReQ1mCIGJ3RiIGb2SEVYBCiN3v8qDSuw3a5FEkCv7pAfO8WFd2i9zcF6qj35-VJmHZ3OB62a6tyUW2zowCGIbhRGJ5chrUldgB5eTCiqYHL0PQJICVT0mYwUZWfskFwx1ACY8hezFlEppc2FGtAE7dQWBFHA9457devQ1JtnsmDfshMuvo"/>
+</div>
+<div>
+<p class="font-bold text-primary">手磨抹茶冰淇淋</p>
+<p class="text-xs text-secondary">季节性已结束</p>
+</div>
+</div>
+</td>
+<td class="py-6 px-8">
+<span class="px-4 py-1.5 bg-surface-container text-secondary text-xs font-bold rounded-full">精品甜点</span>
+</td>
+<td class="py-6 px-8 font-headline font-bold text-primary">¥28.00</td>
+<td class="py-6 px-8">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="text-sm font-medium text-secondary">已下架</span>
+</div>
+</td>
+<td class="py-6 px-8">
+<div class="flex items-center justify-end gap-3">
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+<button class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-surface-container text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">arrow_upward</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="py-8 px-8 flex items-center justify-between border-t border-surface-variant/30">
+<p class="text-xs font-bold text-secondary uppercase tracking-widest">显示 1-4 / 共 128 个菜品</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container text-primary disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-primary text-on-primary font-bold text-sm">1</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container text-primary font-bold text-sm">2</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container text-primary font-bold text-sm">3</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-container text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Toast / Floating Alert (Design detail) -->
+<div class="fixed bottom-10 left-1/2 -translate-x-1/2 glass-card border border-primary/10 px-8 py-4 rounded-full flex items-center gap-4 shadow-xl z-50">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-sm font-bold text-primary">系统状态：所有餐厅服务运行正常</span>
+<div class="w-px h-4 bg-primary/20"></div>
+<button class="text-xs font-black uppercase tracking-tighter text-primary/60 hover:text-primary">隐藏</button>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>购物车 - OrganicCanteen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0ede8",
+                        "on-background": "#1c1c19",
+                        "on-secondary-fixed-variant": "#334a55",
+                        "on-primary-fixed": "#0e1f13",
+                        "surface-container-high": "#ebe8e3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#cfcfce",
+                        "inverse-surface": "#31302d",
+                        "surface-bright": "#fcf9f4",
+                        "secondary-fixed-dim": "#b1cad7",
+                        "surface-tint": "#506354",
+                        "on-tertiary-fixed-variant": "#464747",
+                        "on-error": "#ffffff",
+                        "primary": "#334537",
+                        "tertiary-fixed": "#e3e2e2",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#404141",
+                        "on-surface-variant": "#434843",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c3c8c1",
+                        "surface": "#fcf9f4",
+                        "secondary": "#4a626d",
+                        "tertiary-container": "#585858",
+                        "primary-container": "#4a5d4e",
+                        "primary-fixed-dim": "#b7ccb9",
+                        "on-secondary-fixed": "#051e28",
+                        "surface-container-low": "#f6f3ee",
+                        "on-secondary-container": "#506873",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-primary-fixed-variant": "#394b3d",
+                        "background": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#c7c6c6",
+                        "surface-container-highest": "#e5e2dd",
+                        "outline": "#737872",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#c0d5c2",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "primary-fixed": "#d3e8d5",
+                        "secondary-container": "#cde6f4",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcdad5",
+                        "inverse-primary": "#b7ccb9",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#cde6f4",
+                        "on-surface": "#1c1c19",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fcf9f4;
+            background-image: radial-gradient(#33453705 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="portrait of a young professional man with a friendly expression in soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrGFPdyoVSQ6Qe_zr41iONy6PBX-2zhA0GfEGT7RwI3fScigxtgr6cJE50DJvWGLmNRLrtc9PgPD_UIeKLjg46uZknY7I0_jL2cttzVeVNPqK-1_s8gSyn9qn1jvMv04jArnp_ToV1WtdH4VUhtnFH4Gkq9LzJFHkmQy38HFvLgkEj-VkWg3P-LnHuqDzfZ74e3Pi4qocfBw8LuRzAy03HKdk13sT4ElulqVJcCPhrM4hCiy3x9Ob7s_bwmS9XEvWk4u4Gnk0mp2nq"/>
+</div>
+<span class="font-['Plus_Jakarta_Sans'] font-bold tracking-tight text-xl text-[#334537] dark:text-[#F5F2ED]">购物车</span>
+</div>
+<div class="flex items-center">
+<button class="p-2 text-[#334537] dark:text-[#F5F2ED] hover:bg-[#F5F2ED] dark:hover:bg-[#2A2A26] transition-colors rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 pb-40 px-4 max-w-2xl mx-auto min-h-screen">
+<!-- Order Deadline Notice -->
+<div class="mb-8 flex items-center gap-3 p-4 bg-primary-container/10 border border-primary/5 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<p class="text-sm font-medium text-primary-container">
+                今日午餐，<span class="font-bold">14:52</span> 截单
+            </p>
+</div>
+<!-- Section: Order Items (Bento Style) -->
+<div class="space-y-4">
+<div class="bg-surface-container-low rounded-lg p-6 flex flex-col gap-6">
+<!-- Item 1 -->
+<div class="flex gap-4">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="gourmet healthy salad bowl with fresh greens, grilled chicken, avocado and seeds on a ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrBMI72OkdBwTEqs6YI0WqiGWWm8bLy_OqVkc0zSRYHujrGvY37g8gKwJ5RadBCVAlyWQr_BUhYZjAPp9omhN1zoWhE_rg_bXXB9j6vRosXNYIL1cK1ZebPRdHfIAw9GwfO09cDl06Z5K7k9bp-Kn4tbaZmCbKqSaxC8kLa7RIeuQ8Agd9ub_nxHMUVxrf-fc-6D-vqmPsybykWs0GBJYwMb47oyArJZCJ0Pg5uk3HodfMHsoVdcbs2wpjZ4cAYCYGt1PuSGnOvQtj"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary">香煎鸡胸能量碗</h3>
+<p class="text-sm text-on-surface-variant mt-1">规格：大份 / 低GI</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline font-bold text-lg text-primary">￥45.00</span>
+<div class="flex items-center gap-3 bg-surface-container-highest rounded-full px-3 py-1">
+<button class="w-6 h-6 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="font-bold w-4 text-center">1</span>
+<button class="w-6 h-6 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-outline-variant/20"></div>
+<!-- Item 2 -->
+<div class="flex gap-4">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="glass of fresh green cold-pressed juice with cucumber and kale on a rustic table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQnEHnop5HVC5ymkpNNa2_ivMldu1Ulismn_VICOnQMDohhZeU_aHPdBhrlg15bBPgiseyOwfdCR6p-nU5NkfZEop7xkTjgXYAdiv1U1fQn5IT2xhLDB6Yfgst_Vxd9ijk8LpVE32vaEY-tUGCQ4SvMF-ajFKn2DZmfdQhfZahNszrjH5vN-1y8HkCsS93VfisGwiuilx0r6CnPFrISIFl7Qbae81b5j9NsYRRP-afiKlwjypBSg-btbKcfG-SIFYO2SzLRZNdlgr7"/>
+</div>
+<div class="flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-headline font-bold text-lg text-primary">有机羽衣甘蓝果汁</h3>
+<p class="text-sm text-on-surface-variant mt-1">规格：标准冷饮</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-headline font-bold text-lg text-primary">￥28.00</span>
+<div class="flex items-center gap-3 bg-surface-container-highest rounded-full px-3 py-1">
+<button class="w-6 h-6 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-sm">remove</span></button>
+<span class="font-bold w-4 text-center">1</span>
+<button class="w-6 h-6 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-sm">add</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Section: Discounts & Subsidies -->
+<div class="bg-surface-container-low rounded-lg p-6 space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+<span class="text-sm font-medium">企业补贴</span>
+</div>
+<span class="text-sm font-bold text-error">-￥10.00</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<span class="text-sm font-medium">新员工优惠券</span>
+</div>
+<div class="flex items-center gap-1 text-sm text-secondary font-medium">
+<span>已使用</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Section: Bill Summary -->
+<div class="bg-surface-container-low rounded-lg p-6 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">商品小计</span>
+<span class="font-medium text-primary">￥73.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-on-surface-variant">配送费</span>
+<span class="font-medium text-primary">￥0.00</span>
+</div>
+<div class="pt-3 mt-3 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="font-headline font-bold text-primary">总计</span>
+<span class="font-headline font-extrabold text-2xl text-primary">￥63.00</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Checkout Bar -->
+<div class="fixed bottom-0 left-0 w-full z-50">
+<!-- Floating Glass Content -->
+<div class="mx-auto max-w-2xl px-4 pb-10">
+<div class="bg-surface-bright/80 backdrop-blur-xl rounded-full shadow-[0_-8px_32px_rgba(0,0,0,0.05)] p-2 flex items-center justify-between pl-8">
+<div class="flex flex-col">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">最终价格</span>
+<div class="flex items-baseline gap-1">
+<span class="text-xs font-bold text-primary">￥</span>
+<span class="text-2xl font-black font-headline text-primary">63.00</span>
+</div>
+</div>
+<button class="bg-[#4A5D4E] text-[#FCF9F4] font-headline font-bold px-10 py-4 rounded-full hover:opacity-90 transition-opacity active:scale-95 duration-200">
+                    去结算
+                </button>
+</div>
+</div>
+<!-- BottomNavBar Template Mockup (Not active on this transactional screen per mandate) -->
+<!-- But as requested for a cart page, we focus on the checkout focus -->
+</div>
+<!-- Hidden Navigation (Suppressed per "Task-Focused" rule but styled for shell layout context) -->
+<nav class="hidden md:flex fixed top-0 left-0 h-screen w-20 flex-col items-center py-8 gap-8 bg-surface-container-low border-r border-outline-variant/10">
+<span class="material-symbols-outlined text-primary text-3xl">eco</span>
+<div class="flex flex-col gap-6 mt-12">
+<span class="material-symbols-outlined text-primary-container bg-primary/10 p-3 rounded-xl">shopping_cart</span>
+<span class="material-symbols-outlined text-on-surface-variant">restaurant</span>
+<span class="material-symbols-outlined text-on-surface-variant">receipt_long</span>
+</div>
+</nav>
+</body></html>

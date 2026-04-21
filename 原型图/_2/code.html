@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#f0ede8",
+                    "on-background": "#1c1c19",
+                    "on-secondary-fixed-variant": "#334a55",
+                    "on-primary-fixed": "#0e1f13",
+                    "surface-container-high": "#ebe8e3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#cfcfce",
+                    "inverse-surface": "#31302d",
+                    "surface-bright": "#fcf9f4",
+                    "secondary-fixed-dim": "#b1cad7",
+                    "surface-tint": "#506354",
+                    "on-tertiary-fixed-variant": "#464747",
+                    "on-error": "#ffffff",
+                    "primary": "#334537",
+                    "tertiary-fixed": "#e3e2e2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#404141",
+                    "on-surface-variant": "#434843",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c3c8c1",
+                    "surface": "#fcf9f4",
+                    "secondary": "#4a626d",
+                    "tertiary-container": "#585858",
+                    "primary-container": "#4a5d4e",
+                    "primary-fixed-dim": "#b7ccb9",
+                    "on-secondary-fixed": "#051e28",
+                    "surface-container-low": "#f6f3ee",
+                    "on-secondary-container": "#506873",
+                    "inverse-on-surface": "#f3f0eb",
+                    "on-primary-fixed-variant": "#394b3d",
+                    "background": "#fcf9f4",
+                    "surface-variant": "#e5e2dd",
+                    "on-surface": "#1c1c19",
+                    "tertiary-fixed-dim": "#c7c6c6",
+                    "surface-container-highest": "#e5e2dd",
+                    "outline": "#737872",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#c0d5c2",
+                    "on-tertiary-fixed": "#1b1c1c",
+                    "primary-fixed": "#d3e8d5",
+                    "secondary-container": "#cde6f4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dcdad5",
+                    "inverse-primary": "#b7ccb9",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#cde6f4",
+                    "on-surface": "#1c1c19",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-image: radial-gradient(at 0% 0%, rgba(245, 242, 237, 0.5) 0, transparent 50%), 
+                              radial-gradient(at 100% 100%, rgba(51, 69, 55, 0.03) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(252, 249, 244, 0.7);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex fixed left-0 top-0 h-screen w-72 bg-[#F5F2ED] dark:bg-[#151512] flex-col py-4 gap-2 z-40">
+<div class="text-2xl font-black text-[#334537] py-8 px-6 font-headline">管理后台</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>工作台
+            </a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>订单中心
+            </a>
+<a class="flex items-center gap-4 bg-[#4A5D4E] text-[#FCF9F4] rounded-r-full mr-4 shadow-sm px-6 py-3 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="error_outline">error_outline</span>退款与异常
+            </a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant_menu">restaurant_menu</span>菜单管理
+            </a>
+<a class="flex items-center gap-4 text-[#4A626D] dark:text-[#78909C] hover:bg-[#334537]/5 px-6 py-3 transition-transform duration-200 hover:translate-x-1 font-medium text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>商家管理
+            </a>
+</nav>
+</aside>
+<!-- Top AppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 h-16 bg-[#FCF9F4] dark:bg-[#1C1C19] md:pl-80">
+<h1 class="text-xl font-bold text-[#334537] dark:text-[#F5F2ED] font-headline tracking-tight">退款申请</h1>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-[#F5F2ED] transition-colors text-[#334537]">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional woman in a bright modern office setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW2zazzRr0PrENAUqWA2eqQ5UQc1HwJjT75imsRmKvADE4dz-tSx0BcC-zJclscOsPaYRs0lt1kRRDFifKlTAOPiqRNkffAnrPV2Nzo6SzlyK3uhe7XUPEk0lVItt-w_tDQHD5FFHoULgH5ogWhNJMeTSK2VWZUO0wF8mw-1Rb8DAlrrFr1JpJDBehM30xIbwBVJFK4x1_JtBYcLMVKolim6Nt8gSSGPlEkgIPamAdVrIV33m9MEH6z2kQdixhvClvag_rIkKaeqrY"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-4 md:pl-80 md:pr-8 max-w-7xl mx-auto">
+<!-- Dashboard Stats for Context -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center justify-between">
+<div>
+<p class="text-sm text-secondary font-medium">待处理退款</p>
+<p class="text-3xl font-bold font-headline mt-1 text-primary">12</p>
+</div>
+<div class="w-12 h-12 bg-primary-container/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center justify-between">
+<div>
+<p class="text-sm text-secondary font-medium">今日已处理</p>
+<p class="text-3xl font-bold font-headline mt-1 text-primary">45</p>
+</div>
+<div class="w-12 h-12 bg-secondary-container/20 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center justify-between">
+<div>
+<p class="text-sm text-secondary font-medium">退款率</p>
+<p class="text-3xl font-bold font-headline mt-1 text-primary">1.2%</p>
+</div>
+<div class="w-12 h-12 bg-error-container/20 rounded-full flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</div>
+</div>
+</div>
+<!-- Refund Requests Section -->
+<div class="space-y-6">
+<!-- Refund Item Card 1 -->
+<div class="glass-card rounded-lg p-6 flex flex-col md:flex-row gap-6 items-start md:items-center group hover:shadow-lg transition-all duration-300">
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-3">
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">紧急</span>
+<span class="text-sm text-outline font-medium font-headline">订单号：OC-20231024-001</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vibrant healthy salad bowl with roasted vegetables, quinoa, and avocado on a neutral ceramic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk0_dce8YdLdcksPtdKiOVew8TJ6CiwV-92KTbByJEu-PUiCuMLL9fqSbQfAtMU6iKJJhYCUaF8_qeToMKTYe6tM6ymOdNyhYiFRucccZ4CBgyAIKKG6WzEN39jSmACZWqo2GDKSRS8-yLwD2C2Rtn98uPn6ll17ilcItt2qs223Ca3R_syYrT-0sEf4HWrHQdVoZCpy9RkWmzdqzvRFfZM383Atdog4JB0Zc7A9-tJkP8SDPqSxFm2Pg4-nAUOQoZUNZHhVY6DZhN"/>
+</div>
+<div>
+<h3 class="font-bold text-lg text-primary">有机羽衣甘蓝藜麦沙拉 (大份)</h3>
+<p class="text-sm text-secondary mt-1">申请原因：<span class="text-on-surface">菜品打翻</span></p>
+<p class="text-xs text-outline mt-1 italic">"收到时包装盒已经破损，汤汁洒到了袋子里，无法食用。"</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="text-right">
+<p class="text-sm text-outline">申请退款金额</p>
+<p class="text-2xl font-bold text-primary font-headline">¥ 68.00</p>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-primary font-bold hover:bg-surface-container transition-colors text-sm">
+                            拒绝
+                        </button>
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold hover:opacity-90 transition-opacity text-sm shadow-sm">
+                            同意退款
+                        </button>
+</div>
+</div>
+</div>
+<!-- Refund Item Card 2 -->
+<div class="glass-card rounded-lg p-6 flex flex-col md:flex-row gap-6 items-start md:items-center group hover:shadow-lg transition-all duration-300">
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-sm text-outline font-medium font-headline">订单号：OC-20231024-042</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Top view of various organic breakfast dishes including granola and fruit on a textured table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJX-f4K9G88SF-R7iMobsfxRTjpf1joGH1aHZ8uUrs5WXcszJd9_cdWPskwWY-RRyLWk4FVtbzciaQpRHYz28rT7JVjNF7yG5g0bxl6tv9DrrQo7YK8a4FV5xZub7qkpu14Zl8gcWl31D0eJCBQVXAsKowzn-5BgRPY1Z9I1-YdD2ufXbDnpZXfOqSFP0CSb0PnMzJMy11AljNKq4NMfW24ADSVdjXxmauBFYbvPSePtLLU38g8bkCWzjDKGle0kxRZjcaXdK4-ZGV"/>
+</div>
+<div>
+<h3 class="font-bold text-lg text-primary">时令有机水果拼盘 + 手工希腊酸奶</h3>
+<p class="text-sm text-secondary mt-1">申请原因：<span class="text-on-surface">送达超时</span></p>
+<p class="text-xs text-outline mt-1 italic">"预计45分钟送达，实际耗时2小时，午休已经结束。"</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="text-right">
+<p class="text-sm text-outline">申请退款金额</p>
+<p class="text-2xl font-bold text-primary font-headline">¥ 124.50</p>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-primary font-bold hover:bg-surface-container transition-colors text-sm">
+                            拒绝
+                        </button>
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold hover:opacity-90 transition-opacity text-sm shadow-sm">
+                            同意退款
+                        </button>
+</div>
+</div>
+</div>
+<!-- Refund Item Card 3 -->
+<div class="glass-card rounded-lg p-6 flex flex-col md:flex-row gap-6 items-start md:items-center group hover:shadow-lg transition-all duration-300">
+<div class="flex-1 space-y-4">
+<div class="flex items-center gap-3">
+<span class="text-sm text-outline font-medium font-headline">订单号：OC-20231024-078</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up of a steaming bowl of tomato soup with fresh herbs and organic bread on the side" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvY1nxqz_AYZ4eMxrPzczhEfpxXzUzPNHxbrPGQ8W64-TKDbVGb7rQQldFfUMPopze4ubNPDvg-MCEr3gsX2Dtoabm87mG87vG4OKlUvo21xG75aEuwo-XSxXR7FRG4Pkz0Eg5Hb_hasRoNrcEg3q3jFtpsWWpbIGzqIuRv5hZbsr8WcyVylVxoHMITOBMKfUQwOu4iock-jbeBFwaV45xRJnZnoHeianPUlzU5jAyB0IkQXxtzmS_WJpVodcgpYn-X9Kn9r8nev7C"/>
+</div>
+<div>
+<h3 class="font-bold text-lg text-primary">暖心番茄罗勒浓汤 (配酸面包)</h3>
+<p class="text-sm text-secondary mt-1">申请原因：<span class="text-on-surface">菜品质量问题</span></p>
+<p class="text-xs text-outline mt-1 italic">"汤味道发酸，疑似食材不新鲜，酸面包太硬无法咬动。"</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2 shrink-0">
+<div class="text-right">
+<p class="text-sm text-outline">申请退款金额</p>
+<p class="text-2xl font-bold text-primary font-headline">¥ 42.00</p>
+</div>
+<div class="flex gap-3 mt-4">
+<button class="px-6 py-2.5 rounded-full border border-outline-variant text-primary font-bold hover:bg-surface-container transition-colors text-sm">
+                            拒绝
+                        </button>
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold hover:opacity-90 transition-opacity text-sm shadow-sm">
+                            同意退款
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State / Footer -->
+<div class="mt-16 text-center py-12 border-t-2 border-dashed border-surface-variant">
+<span class="material-symbols-outlined text-4xl text-outline-variant" data-icon="check_circle">check_circle</span>
+<p class="text-outline mt-2 font-medium">没有更多待处理的申请</p>
+</div>
+</main>
+<!-- Bottom NavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#FCF9F4]/80 backdrop-blur-xl rounded-t-[32px] shadow-[0_-8px_32px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-[#4A626D] opacity-70 transition-opacity hover:opacity-100 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="restaurant">restaurant</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">点餐</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] opacity-70 transition-opacity hover:opacity-100 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">菜单</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] opacity-70 transition-opacity hover:opacity-100 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">订单</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#4A5D4E] text-[#FCF9F4] rounded-full px-5 py-1.5 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">售后</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#4A626D] opacity-70 transition-opacity hover:opacity-100 scale-90 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Manrope'] text-[11px] font-semibold">管理</span>
+</a>
+</nav>
+</body></html>
